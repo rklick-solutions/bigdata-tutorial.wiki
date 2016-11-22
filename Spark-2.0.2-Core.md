@@ -13,17 +13,17 @@ collections.
 We are using SparkCommon  from Utils package to run the Examples of  in this tutorial.
 
 ```Scala
-object SparkCommon {
+object SparkCommons {
+  //build the SparkConf  object at once
+  lazy val conf1 = {
+    SparkSession
+      .builder
+      .master("local").config("spark.logConf", true)
+      .appName("BigData Tutorial")
+      .getOrCreate()
+      }
 
-  lazy val conf = {
-    new SparkConf(false)
-      .setMaster("local[*]")
-      .setAppName("Spark Tutorial")
-  }
-  lazy val sparkContext = new SparkContext(conf)
-  lazy val sparkSQLContext = SQLContext.getOrCreate(sparkContext)
-  lazy val streamingContext = StreamingContext.getActive()
-    .getOrElse(new StreamingContext(sparkContext, Seconds(2)))
+  lazy val sqlContext = conf1.sqlContext
 }
 ```
 
