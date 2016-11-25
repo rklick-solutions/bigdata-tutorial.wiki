@@ -426,6 +426,6 @@ inputForeach.foreach(x => println(x + 1))
 ```
 ![each.png](https://github.com/rklick-solutions/spark-tutorial/wiki/images/each.png)
 
-[Spark SQL](https://github.com/rklick-solutions/spark-tutorial/wiki/Spark-2.0.2-SQL)
+[Spark SQL](https://github.com/rklick-solutions/bigdata-tutorial/wiki/Spark-2.0.2-SQL)
 
 
